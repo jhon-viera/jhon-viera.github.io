@@ -154,7 +154,10 @@ header.scrolled{background:rgba(251,246,242,.92);backdrop-filter:blur(12px);box-
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 .about h2{font-size:clamp(2.2rem,5vw,3.3rem);margin:.5rem 0 1.2rem}
 .about p{color:#d9c9c6;margin-bottom:1.6rem}
-.about .cert{border-radius:var(--radius);overflow:hidden;border:6px solid rgba(255,255,255,.08);transform:rotate(2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.certs{display:grid;gap:1.6rem}
+.about .cert img{border-radius:var(--radius);border:6px solid rgba(255,255,255,.08);transform:rotate(2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);cursor:zoom-in}
+.about .cert2 img{transform:rotate(-2deg)}
+.about .cert figcaption{text-align:center;margin-top:.9rem;font-size:.88rem;color:#bfa9a5}
 .about .btn-ghost{color:var(--cream);border-color:var(--cream)}
 .about .btn-ghost:hover{background:var(--cream);color:var(--ink)}
 .stats{display:flex;gap:2.5rem;margin:1.8rem 0 2rem;flex-wrap:wrap}
@@ -427,8 +430,15 @@ footer{background:#1f1517;color:#cbb8b5;padding:60px 0 30px}
       </div>
       <a class="btn btn-ghost" href="https://www.instagram.com/nicoll_sallary" target="_blank" rel="noopener">Síguenos en Instagram @nicoll_sallary</a>
     </div>
-    <div class="cert reveal">
-      <img src="https://r.mobirisesite.com/1381419/assets/images/certificado.jpg-815x615.jpg?v=1U2gJF" alt="Certificado profesional de Nicoll Sallary" loading="lazy">
+    <div class="certs reveal">
+      <figure class="cert">
+        <img src="https://r.mobirisesite.com/1381419/assets/images/certificado.jpg-815x615.jpg?v=1U2gJF" alt="Certificado profesional de Nicoll Sallary" loading="lazy">
+        <figcaption>Extensiones de pestañas, delineación y pigmentación de cejas · Beauty And Class · 2023</figcaption>
+      </figure>
+      <figure class="cert cert2">
+        <img src="img/certificado-maquillaje.jpg" alt="Certificado del Curso Intensivo de Maquillaje Profesional TuMakeup" loading="lazy">
+        <figcaption>Curso Intensivo de Maquillaje Profesional · TuMakeup · 2023</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -517,6 +527,7 @@ fotos.forEach((src,i)=>{
 });
 
 document.querySelector(".before-after img").onclick=()=>openLb(0);
+document.querySelectorAll(".cert img").forEach(im=>im.onclick=()=>{lbImg.src=im.src;lbCount.textContent="";lb.classList.add("open");document.body.style.overflow="hidden"});
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCount = lb.querySelector(".count");
 let cur = 0;
 function show(i){cur=(i+fotos.length)%fotos.length;lbImg.src=fotos[cur];lbCount.textContent=(cur+1)+" / "+fotos.length}
