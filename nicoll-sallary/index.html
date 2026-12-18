@@ -113,6 +113,9 @@ header.scrolled{background:rgba(251,246,242,.92);backdrop-filter:blur(12px);box-
 .price-card li{display:flex;align-items:baseline;gap:.5rem;padding:.6rem 0}
 .price-card li i{flex:1;border-bottom:2px dotted #d9bfb8;transform:translateY(-4px)}
 .price-card li b{color:var(--gold);font-size:1.1rem;white-space:nowrap}
+.before-after{max-width:440px;margin:0 auto 3rem;text-align:center}
+.before-after img{border-radius:var(--radius);box-shadow:var(--shadow);border:6px solid var(--white);cursor:zoom-in}
+.before-after figcaption{margin-top:.9rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--rose-dark)}
 .retoque{text-align:center;background:var(--blush);border-radius:16px;padding:1rem;margin:0 auto 2rem;max-width:520px}
 
 .combo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
@@ -359,6 +362,10 @@ footer{background:#1f1517;color:#cbb8b5;padding:60px 0 30px}
       <h2>Micropigmentación</h2>
       <p class="script">Cejas y labios perfectos</p>
     </div>
+    <figure class="before-after reveal">
+      <img src="img/antes-despues-cejas-polvo.jpg" alt="Antes y después de micropigmentación de cejas efecto polvo" loading="lazy">
+      <figcaption>Resultado real · Cejas efecto polvo</figcaption>
+    </figure>
     <div class="price-grid">
       <div class="price-card reveal">
         <h3>Cejas</h3>
@@ -490,6 +497,7 @@ const fotos = [
   "imagen-de-whatsapp-2025-04-05-a-las-06.22.42-05ea301f.jpg-957x1280.jpg",
   "imagen-de-whatsapp-2025-04-05-a-las-06.24.14-d7802afc.jpg-720x1280.jpg"
 ].map(f=>base+f+"?v=1U2gJF");
+fotos.unshift("img/antes-despues-cejas-polvo.jpg");
 const g = document.getElementById("gallery");
 fotos.forEach((src,i)=>{
   const b = document.createElement("button");
@@ -499,6 +507,7 @@ fotos.forEach((src,i)=>{
   g.appendChild(b);
 });
 
+document.querySelector(".before-after img").onclick=()=>openLb(0);
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCount = lb.querySelector(".count");
 let cur = 0;
 function show(i){cur=(i+fotos.length)%fotos.length;lbImg.src=fotos[cur];lbCount.textContent=(cur+1)+" / "+fotos.length}
